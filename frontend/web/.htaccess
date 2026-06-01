@@ -1,0 +1,9 @@
+RewriteEngine on
+RewriteBase /
+RewriteCond %{HTTP_HOST} ^(www\.)?backend\.nika\.loc$ [NC]
+RewriteCond %{REQUEST_URI} !^/backend
+RewriteRule ^(.*)$ backend/$1 [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . index.php
